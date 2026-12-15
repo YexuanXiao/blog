@@ -1,6 +1,6 @@
 ---
 title: 避免Shell在Windows上占用目录导致目录不能被删除
-date: "2026-12-15 20:28:00"
+date: "2026-12-14 20:28:00"
 tags: [Windows, docs]
 category: blog
 ---
@@ -21,7 +21,7 @@ category: blog
 
 Powershell启动后，会在初始化后执行它，把工作目录切换到用户目录，从而释放了当前目录的句柄。它的执行晚于PowerShell获得工作目录，因此不影响正常使用。
 
-对于PowerShell来说，由于它自己维护了一套工作目录机制，因此进程级的工作目录本身就没有意义并且会导致错误，这点已经被文档记录了：[Get-Location - Notes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.6#notes)。PowerShell作为Shell，对于任何子进程都已经设置了正确的工作目录，只有PowerShell进程内加载的非PowerShell程序的代码有依赖进程工作目录的风险，所以不需要过于担心是否会破坏现有工作流。
+对于PowerShell来说，由于它自己维护了一套工作目录机制，因此进程级的工作目录本身就没有意义并且会导致错误，这点已经被文档记录了：[Get-Location - Notes](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-7.6#notes)。PowerShell作为Shell，对于任何子进程都已经设置了正确的工作目录，只有PowerShell进程内加载的其他语言的代码有依赖进程工作目录的风险，所以不需要过于担心是否会破坏现有工作流。
 
 实际上，PowerShell 7.0恰好增加了一个参数 `-WorkingDirectory` 用于显式指定PowerShell的工作目录而无关 `lpCurrentDirectory` 的值，但要让终端支持这个参数很麻烦（终端需要放弃使用 `lpCurrentDirectory`，自己把命令行拼出来然后传给 PowerShell），所以还是让PowerShell自己调用 `SetCurrentDirectory` 更实用一点。
 
