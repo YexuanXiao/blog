@@ -16,7 +16,7 @@ category: blog
 还好PowerShell内置了访问Win32 API的方法，所以这个问题可以比较简单的解决：在Microsoft.PowerShell_profile.ps1的末尾添加一行：
 
 ```powershell
-[System.IO.Directory]::SetCurrentDirectory($env:USERPROFILE)
+[Environment]::CurrentDirectory=$env:USERPROFILE
 ```
 
 Powershell启动后，会在初始化后执行它，把工作目录切换到用户目录，从而释放了当前目录的句柄。它的执行晚于PowerShell获得工作目录，因此不影响正常使用。
